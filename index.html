@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070c" />
+    <title>CTRL+SLAY</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070c'/%3E%3Cpath d='M16 4c3 5-1 7 0 10 1 2 4 1 4-2 3 3 4 7 4 9a8 8 0 1 1-16 0c0-5 5-9 8-17z' fill='%23ff8a2a'/%3E%3Cpath d='M16 15c2 3 0 4 1 6 1 1 2 0 2-1 1 2 2 3 2 5a5 5 0 0 1-10 0c0-3 3-5 5-10z' fill='%23ffd17a'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-CuBG3mXs.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-BIsZ3M-r.js">
+    <link rel="modulepreload" crossorigin href="./assets/rapier-iRel_T-y.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-UjKYZ5oI.css">
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <!-- Camada de HUD. Tudo em HTML por cima do canvas, nada de UI dentro do WebGL. -->
+    <div id="hud" aria-hidden="true">
+      <div id="fps-indicator">-- FPS</div>
+      <div id="hud-player">
+        <div class="bar bar-health"><i></i><b></b></div>
+        <div class="bar bar-stamina"><i></i><b></b></div>
+      </div>
+
+      <div id="hud-boss" class="hidden">
+        <div class="boss-name">Vharen, Vigil of the Ruins</div>
+        <div class="bar bar-boss"><i></i><b></b></div>
+      </div>
+
+      <div id="lockon" class="hidden"></div>
+      <div id="hint"></div>
+      <div id="pause-hint"><kbd>Enter</kbd> Menu</div>
+    </div>
+
+    <div id="pause-menu" class="hidden" role="dialog" aria-modal="true" aria-label="Game paused">
+      <div class="pause-inner">
+        <h2 class="pause-title">Pause</h2>
+        <ul class="controls">
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li>
+          <li><kbd>Shift</kbd> run</li>
+          <li><kbd>Space</kbd> dodge</li>
+          <li><kbd>Left click</kbd> light attack</li>
+          <li><kbd>Hold left</kbd> heavy attack on release</li>
+          <li><kbd>Hold right</kbd> guard</li>
+          <li><kbd>H</kbd> show active blade hitboxes</li>
+          <li><kbd>T</kbd> sheathe / draw weapon</li>
+          <li><kbd>Middle mouse + drag</kbd> free camera</li>
+        </ul>
+        <div class="pause-quality" role="group" aria-label="Graphics quality">
+          <span class="pause-quality-label">Quality</span>
+          <button type="button" data-quality="alto">High</button>
+          <button type="button" data-quality="medio">Medium</button>
+          <button type="button" data-quality="baixo">Low</button>
+          <button type="button" data-quality="superlow">Super Low</button>
+          <span id="pause-quality-auto" class="pause-quality-auto" hidden>Automatic</span>
+        </div>
+        <div class="pause-quality" role="group" aria-label="Frame rate limit">
+          <span class="pause-quality-label">Frame limit</span>
+          <button type="button" data-fps="30">30 FPS</button>
+          <button type="button" data-fps="60">60 FPS</button>
+        </div>
+        <button id="pause-resume" type="button">Resume</button>
+        <p class="pause-foot"><kbd>Enter</kbd> or <kbd>Esc</kbd> to resume</p>
+      </div>
+    </div>
+
+    <div id="overlay-death" class="fullscreen-message hidden">
+      <span>YOU DIED</span>
+    </div>
+
+    <div id="overlay-victory" class="fullscreen-message victory hidden">
+      <span>GREAT ENEMY FELLED</span>
+    </div>
+
+    <div id="overlay-area" class="area-title hidden">
+      <span>Valley of Ashes</span>
+    </div>
+
+    <div id="loading">
+      <div class="loading-inner">
+        <img class="logo brand-logo" src="./assets/ctrl-slay-logo.png" alt="CTRL+SLAY" />
+        <div class="loading-bar"><i></i></div>
+        <p id="loading-status">Preparing the valley</p>
+      </div>
+    </div>
+
+    <div id="threshold" class="hidden">
+      <p class="threshold-call">Click to begin</p>
+    </div>
+
+    <div id="start-gate" class="hidden">
+      <div class="start-inner">
+        <img class="logo brand-logo" src="./assets/ctrl-slay-logo.png" alt="CTRL+SLAY" />
+        <button id="start-button" type="button">Enter</button>
+        <button id="menu-audio" type="button" aria-pressed="false">Mute audio</button>
+        <ul class="controls">
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li>
+          <li><kbd>Shift</kbd> run</li>
+          <li><kbd>Space</kbd> dodge</li>
+          <li><kbd>Left click</kbd> light attack</li>
+          <li><kbd>Hold left</kbd> heavy attack on release</li>
+          <li><kbd>Hold right</kbd> guard</li>
+          <li><kbd>H</kbd> show active blade hitboxes</li>
+          <li><kbd>T</kbd> sheathe / draw weapon</li>
+          <li><kbd>Middle mouse + drag</kbd> free camera</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="renderer-badge"></div>
+
+  </body>
+</html>

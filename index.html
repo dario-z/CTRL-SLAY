@@ -12,10 +12,10 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BsBGXyvZ.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-Bm2Ryx1Z.js">
+    <script type="module" crossorigin src="./assets/index-CTzNIa6k.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-CiFUIO0D.js">
     <link rel="modulepreload" crossorigin href="./assets/rapier-iRel_T-y.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-C8MODjGr.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-zPZ-waiB.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -42,8 +42,9 @@
     </div>
 
     <button id="touch-pause" type="button" aria-label="Pause">Pause</button>
+    <button id="loot" hidden></button>
     <section id="hearth" hidden aria-label="Hearth">
-      <h2>Hearth</h2>
+
       <p>Save to heal and respawn enemies. Death erases all Slays.</p>
       <div><button id="bank"><kbd>E</kbd> Save</button>
       <button id="download">Save &amp; export</button></div>
@@ -56,17 +57,18 @@
           <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li>
           <li><kbd>Shift</kbd> run</li>
           <li><kbd>Space</kbd> dodge</li>
-          <li><kbd>Left tap</kbd> alternating cuts</li>
-          <li><kbd>Hold left</kbd> release to slam</li>
+          <li><kbd>Left tap</kbd> quick attack</li>
+          <li><kbd>Hold left</kbd> release charged move</li>
           <li><kbd>Hold right</kbd> guard</li>
           <li><kbd>Q</kbd> lock / unlock</li>
           <li><kbd>H</kbd> show active blade hitboxes</li>
+          <li><kbd>E</kbd> take weapon / save</li>
           <li><kbd>T</kbd> sheathe / draw weapon</li>
           <li><kbd>Middle mouse + drag</kbd> free camera</li>
         </ul>
         <div class="pause-quality" role="group" aria-label="Graphics quality">
           <span class="pause-quality-label">Quality</span>
-          <button type="button" data-quality="alto">High</button>
+
           <button type="button" data-quality="medio">Medium</button>
           <button type="button" data-quality="baixo">Low</button>
           <button type="button" data-quality="superlow">Super Low</button>
@@ -79,9 +81,10 @@
         </div>
         <div class="touch-help">
           <p>Push the stick to its edge to run. Drag to look around. Tap an enemy to lock on or release.</p>
-          <p>Tap Attack for alternating cuts. Hold and release for a heavy blow. Hold Guard to block. Use the stick to direct your dodge.</p>
+          <p>Tap Attack for a quick strike. Hold and release for a heavy blow. Hold Guard to block. Use the stick to direct your dodge. Tap Take near a fallen knight.</p>
         </div>
         <button class="fullscreen-toggle" hidden>Full screen</button><button type="button" id="touch-sheath">Draw / sheathe sword</button>
+        <button id="pause-audio" type="button">Mute audio</button>
         <button id="pause-resume" type="button">Resume</button>
         <p class="pause-foot"><kbd>Enter</kbd> or <kbd>Esc</kbd> to resume</p>
       </div>
@@ -116,7 +119,7 @@
         <img class="logo brand-logo" src="./assets/ctrl-slay-logo.png" alt="CTRL+SLAY" />
         <div class="touch-help">
           <p>Push the stick to its edge to run. Drag to look around. Tap an enemy to lock on or release.</p>
-          <p>Tap Attack for alternating cuts. Hold and release for a heavy blow. Hold Guard to block. Use the stick to direct your dodge.</p>
+          <p>Tap Attack for a quick strike. Hold and release for a heavy blow. Hold Guard to block. Use the stick to direct your dodge. Tap Take near a fallen knight.</p>
         </div>
         <button id="start-button" type="button">Enter</button>
         <div class="start-tools">
@@ -134,11 +137,12 @@
           <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li>
           <li><kbd>Shift</kbd> run</li>
           <li><kbd>Space</kbd> dodge</li>
-          <li><kbd>Left tap</kbd> alternating cuts</li>
-          <li><kbd>Hold left</kbd> release to slam</li>
+          <li><kbd>Left tap</kbd> quick attack</li>
+          <li><kbd>Hold left</kbd> release charged move</li>
           <li><kbd>Hold right</kbd> guard</li>
           <li><kbd>Q</kbd> lock / unlock</li>
           <li><kbd>H</kbd> show active blade hitboxes</li>
+          <li><kbd>E</kbd> take weapon / save</li>
           <li><kbd>T</kbd> sheathe / draw weapon</li>
           <li><kbd>Middle mouse + drag</kbd> free camera</li>
         </ul>

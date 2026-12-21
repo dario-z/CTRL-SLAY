@@ -12,10 +12,10 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-CuBG3mXs.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-BIsZ3M-r.js">
+    <script type="module" crossorigin src="./assets/index-zByeS_SZ.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-1SFAiSM6.js">
     <link rel="modulepreload" crossorigin href="./assets/rapier-iRel_T-y.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-UjKYZ5oI.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DWc7u32J.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -26,10 +26,13 @@
       <div id="hud-player">
         <div class="bar bar-health"><i></i><b></b></div>
         <div class="bar bar-stamina"><i></i><b></b></div>
+        <div id="charge"></div>
+        <div id="tally"><strong id="slays">0 Slays</strong><span id="saved-count"></span></div>
+        <div id="home" hidden></div>
       </div>
 
       <div id="hud-boss" class="hidden">
-        <div class="boss-name">Vharen, Vigil of the Ruins</div>
+        <div class="boss-name">Il Campanaro</div>
         <div class="bar bar-boss"><i></i><b></b></div>
       </div>
 
@@ -38,6 +41,14 @@
       <div id="pause-hint"><kbd>Enter</kbd> Menu</div>
     </div>
 
+    <button id="touch-pause" type="button" aria-label="Pausa">Pausa</button>
+    <section id="hearth" hidden aria-label="Focolare">
+      <h2>Focolare</h2>
+      <p>Salvare ripristina la vita e fa rinascere i nemici. Morire azzera tutti gli Slays.</p>
+      <div><button id="bank"><kbd>E</kbd> Salva</button>
+      <button id="download">Salva ed esporta</button></div>
+    </section>
+
     <div id="pause-menu" class="hidden" role="dialog" aria-modal="true" aria-label="Game paused">
       <div class="pause-inner">
         <h2 class="pause-title">Pause</h2>
@@ -45,9 +56,10 @@
           <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li>
           <li><kbd>Shift</kbd> run</li>
           <li><kbd>Space</kbd> dodge</li>
-          <li><kbd>Left click</kbd> light attack</li>
-          <li><kbd>Hold left</kbd> heavy attack on release</li>
+          <li><kbd>Left tap</kbd> alternating cuts</li>
+          <li><kbd>Hold left</kbd> release to slam</li>
           <li><kbd>Hold right</kbd> guard</li>
+          <li><kbd>Q</kbd> lock / unlock</li>
           <li><kbd>H</kbd> show active blade hitboxes</li>
           <li><kbd>T</kbd> sheathe / draw weapon</li>
           <li><kbd>Middle mouse + drag</kbd> free camera</li>
@@ -65,6 +77,11 @@
           <button type="button" data-fps="30">30 FPS</button>
           <button type="button" data-fps="60">60 FPS</button>
         </div>
+        <div class="touch-help">
+          <p>Muovi il joystick fino al bordo per correre. Trascina lo sfondo per ruotare la visuale. Tocca il nemico per agganciarlo o sganciarlo.</p>
+          <p>Tocca Colpo per i fendenti alternati o tieni premuto e rilascia per caricare. Tieni Parata per difenderti. Usa Schiva con il joystick per scegliere la direzione.</p>
+        </div>
+        <button type="button" id="touch-sheath">Estrai / riponi la spada</button>
         <button id="pause-resume" type="button">Resume</button>
         <p class="pause-foot"><kbd>Enter</kbd> or <kbd>Esc</kbd> to resume</p>
       </div>
@@ -97,15 +114,29 @@
     <div id="start-gate" class="hidden">
       <div class="start-inner">
         <img class="logo brand-logo" src="./assets/ctrl-slay-logo.png" alt="CTRL+SLAY" />
+        <div class="touch-help">
+          <p>Muovi il joystick fino al bordo per correre. Trascina lo sfondo per ruotare la visuale. Tocca il nemico per agganciarlo o sganciarlo.</p>
+          <p>Tocca Colpo per i fendenti alternati o tieni premuto e rilascia per caricare. Tieni Parata per difenderti. Usa Schiva con il joystick per scegliere la direzione.</p>
+        </div>
         <button id="start-button" type="button">Enter</button>
-        <button id="menu-audio" type="button" aria-pressed="false">Mute audio</button>
+        <div class="start-tools">
+          <button id="menu-audio" type="button" aria-pressed="false">Mute audio</button>
+          <button id="load-save" type="button">Importa Slays</button>
+          <input type="file" id="save-file" accept=".json,application/json" hidden />
+        </div>
+        <div class="save-line">
+          <span id="save-info" role="status"></span>
+          <button id="confirm-save" hidden>Importa</button>
+          <button id="cancel-save" hidden>Annulla</button>
+        </div>
         <ul class="controls">
           <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li>
           <li><kbd>Shift</kbd> run</li>
           <li><kbd>Space</kbd> dodge</li>
-          <li><kbd>Left click</kbd> light attack</li>
-          <li><kbd>Hold left</kbd> heavy attack on release</li>
+          <li><kbd>Left tap</kbd> alternating cuts</li>
+          <li><kbd>Hold left</kbd> release to slam</li>
           <li><kbd>Hold right</kbd> guard</li>
+          <li><kbd>Q</kbd> lock / unlock</li>
           <li><kbd>H</kbd> show active blade hitboxes</li>
           <li><kbd>T</kbd> sheathe / draw weapon</li>
           <li><kbd>Middle mouse + drag</kbd> free camera</li>

@@ -12,10 +12,10 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-CTzNIa6k.js"></script>
+    <script type="module" crossorigin src="./assets/index-BewQWpEF.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-CiFUIO0D.js">
     <link rel="modulepreload" crossorigin href="./assets/rapier-iRel_T-y.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-zPZ-waiB.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-D-bL4TRI.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -79,10 +79,16 @@
           <button type="button" data-fps="30">30 FPS</button>
           <button type="button" data-fps="60">60 FPS</button>
         </div>
-        <div class="touch-help">
-          <p>Push the stick to its edge to run. Drag to look around. Tap an enemy to lock on or release.</p>
-          <p>Tap Attack for a quick strike. Hold and release for a heavy blow. Hold Guard to block. Use the stick to direct your dodge. Tap Take near a fallen knight.</p>
-        </div>
+        <dl class="touch-help" aria-label="Touch controls">
+          <div><dt>Stick</dt><dd>Move · edge to run</dd></div>
+          <div><dt>Drag</dt><dd>Look around</dd></div>
+          <div><dt>Tap enemy</dt><dd>Lock / unlock</dd></div>
+          <div><dt>Attack</dt><dd>Tap for quick hit</dd></div>
+          <div><dt>Hold attack</dt><dd>Release for heavy hit</dd></div>
+          <div><dt>Guard</dt><dd>Hold to block</dd></div>
+          <div><dt>Dodge</dt><dd>Roll with stick</dd></div>
+          <div><dt>Take</dt><dd>Loot fallen knight</dd></div>
+        </dl>
         <button class="fullscreen-toggle" hidden>Full screen</button><button type="button" id="touch-sheath">Draw / sheathe sword</button>
         <button id="pause-audio" type="button">Mute audio</button>
         <button id="pause-resume" type="button">Resume</button>
@@ -117,10 +123,16 @@
     <div id="start-gate" class="hidden">
       <div class="start-inner">
         <img class="logo brand-logo" src="./assets/ctrl-slay-logo.png" alt="CTRL+SLAY" />
-        <div class="touch-help">
-          <p>Push the stick to its edge to run. Drag to look around. Tap an enemy to lock on or release.</p>
-          <p>Tap Attack for a quick strike. Hold and release for a heavy blow. Hold Guard to block. Use the stick to direct your dodge. Tap Take near a fallen knight.</p>
-        </div>
+        <dl class="touch-help" aria-label="Touch controls">
+          <div><dt>Stick</dt><dd>Move · edge to run</dd></div>
+          <div><dt>Drag</dt><dd>Look around</dd></div>
+          <div><dt>Tap enemy</dt><dd>Lock / unlock</dd></div>
+          <div><dt>Attack</dt><dd>Tap for quick hit</dd></div>
+          <div><dt>Hold attack</dt><dd>Release for heavy hit</dd></div>
+          <div><dt>Guard</dt><dd>Hold to block</dd></div>
+          <div><dt>Dodge</dt><dd>Roll with stick</dd></div>
+          <div><dt>Take</dt><dd>Loot fallen knight</dd></div>
+        </dl>
         <button id="start-button" type="button">Enter</button>
         <div class="start-tools">
           <button class="fullscreen-toggle" hidden>Full screen</button>

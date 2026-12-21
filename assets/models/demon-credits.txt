@@ -1,0 +1,5 @@
+Demon Dragon Full Texture by endlessvoidmc
+https://sketchfab.com/3d-models/demon-dragon-full-texture-19035a72cdcb4abfa2c161de32823e6b
+Creative Commons Attribution 4.0 https://creativecommons.org/licenses/by/4.0/
+USDZ from https://github.com/ggu/moros-eternal/blob/main/moros-eternal/USDZs/Demon_Dragon_Full_Texture.usdz
+CTRL+SLAY adaptation: GLB conversion, mesh simplification, texture downsizing, motion and materials.

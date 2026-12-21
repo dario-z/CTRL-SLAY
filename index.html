@@ -12,10 +12,10 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-zByeS_SZ.js"></script>
+    <script type="module" crossorigin src="./assets/index-DY3SLIJX.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-1SFAiSM6.js">
     <link rel="modulepreload" crossorigin href="./assets/rapier-iRel_T-y.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DWc7u32J.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-C8MODjGr.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -41,12 +41,12 @@
       <div id="pause-hint"><kbd>Enter</kbd> Menu</div>
     </div>
 
-    <button id="touch-pause" type="button" aria-label="Pausa">Pausa</button>
-    <section id="hearth" hidden aria-label="Focolare">
-      <h2>Focolare</h2>
-      <p>Salvare ripristina la vita e fa rinascere i nemici. Morire azzera tutti gli Slays.</p>
-      <div><button id="bank"><kbd>E</kbd> Salva</button>
-      <button id="download">Salva ed esporta</button></div>
+    <button id="touch-pause" type="button" aria-label="Pause">Pause</button>
+    <section id="hearth" hidden aria-label="Hearth">
+      <h2>Hearth</h2>
+      <p>Save to heal and respawn enemies. Death erases all Slays.</p>
+      <div><button id="bank"><kbd>E</kbd> Save</button>
+      <button id="download">Save &amp; export</button></div>
     </section>
 
     <div id="pause-menu" class="hidden" role="dialog" aria-modal="true" aria-label="Game paused">
@@ -78,10 +78,10 @@
           <button type="button" data-fps="60">60 FPS</button>
         </div>
         <div class="touch-help">
-          <p>Muovi il joystick fino al bordo per correre. Trascina lo sfondo per ruotare la visuale. Tocca il nemico per agganciarlo o sganciarlo.</p>
-          <p>Tocca Colpo per i fendenti alternati o tieni premuto e rilascia per caricare. Tieni Parata per difenderti. Usa Schiva con il joystick per scegliere la direzione.</p>
+          <p>Push the stick to its edge to run. Drag to look around. Tap an enemy to lock on or release.</p>
+          <p>Tap Attack for alternating cuts. Hold and release for a heavy blow. Hold Guard to block. Use the stick to direct your dodge.</p>
         </div>
-        <button type="button" id="touch-sheath">Estrai / riponi la spada</button>
+        <button class="fullscreen-toggle" hidden>Full screen</button><button type="button" id="touch-sheath">Draw / sheathe sword</button>
         <button id="pause-resume" type="button">Resume</button>
         <p class="pause-foot"><kbd>Enter</kbd> or <kbd>Esc</kbd> to resume</p>
       </div>
@@ -108,26 +108,27 @@
     </div>
 
     <div id="threshold" class="hidden">
-      <p class="threshold-call">Click to begin</p>
+      <p class="threshold-call">Tap or click to begin</p>
     </div>
 
     <div id="start-gate" class="hidden">
       <div class="start-inner">
         <img class="logo brand-logo" src="./assets/ctrl-slay-logo.png" alt="CTRL+SLAY" />
         <div class="touch-help">
-          <p>Muovi il joystick fino al bordo per correre. Trascina lo sfondo per ruotare la visuale. Tocca il nemico per agganciarlo o sganciarlo.</p>
-          <p>Tocca Colpo per i fendenti alternati o tieni premuto e rilascia per caricare. Tieni Parata per difenderti. Usa Schiva con il joystick per scegliere la direzione.</p>
+          <p>Push the stick to its edge to run. Drag to look around. Tap an enemy to lock on or release.</p>
+          <p>Tap Attack for alternating cuts. Hold and release for a heavy blow. Hold Guard to block. Use the stick to direct your dodge.</p>
         </div>
         <button id="start-button" type="button">Enter</button>
         <div class="start-tools">
+          <button class="fullscreen-toggle" hidden>Full screen</button>
           <button id="menu-audio" type="button" aria-pressed="false">Mute audio</button>
-          <button id="load-save" type="button">Importa Slays</button>
+          <button id="load-save" type="button">Import Slays</button>
           <input type="file" id="save-file" accept=".json,application/json" hidden />
         </div>
         <div class="save-line">
           <span id="save-info" role="status"></span>
-          <button id="confirm-save" hidden>Importa</button>
-          <button id="cancel-save" hidden>Annulla</button>
+          <button id="confirm-save" hidden>Import</button>
+          <button id="cancel-save" hidden>Cancel</button>
         </div>
         <ul class="controls">
           <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li>

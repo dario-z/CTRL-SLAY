@@ -3,3 +3,5 @@ https://sketchfab.com/3d-models/demon-dragon-full-texture-19035a72cdcb4abfa2c161
 Creative Commons Attribution 4.0 https://creativecommons.org/licenses/by/4.0/
 USDZ from https://github.com/ggu/moros-eternal/blob/main/moros-eternal/USDZs/Demon_Dragon_Full_Texture.usdz
 CTRL+SLAY adaptation: GLB conversion, mesh simplification, texture downsizing, motion and materials.
+
+Green variant by CTRL+SLAY: dark green recolor, reconstructed forelimbs and new skeletal animation.

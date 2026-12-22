@@ -11,11 +11,11 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
       rel="stylesheet"
-    />
-    <script type="module" crossorigin src="./assets/index-CW6-2bK0.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-CoOffvfi.js">
+    />
+    <script type="module" crossorigin src="./assets/index-DtJYGJam.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-iMUZzYAA.js">
     <link rel="modulepreload" crossorigin href="./assets/rapier-iRel_T-y.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BLnQwQHp.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-B3IG0ps0.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -45,9 +45,17 @@
     <button id="loot" hidden></button>
     <section id="hearth" hidden aria-label="Hearth">
 
-      <p>Save to heal and respawn enemies. Death erases all Slays.</p>
+      <p>Save to heal and respawn enemies. Gear saves on pickup. Death costs all Slays.</p>
       <div><button id="bank"><kbd>E</kbd> Save</button>
-      <button id="download">Save &amp; export</button></div>
+      <button id="download">Save &amp; export</button>
+      <button id="open-vault" aria-expanded="false">Chest · 0/30</button></div>
+      <div id="vault" hidden>
+        <div class="vault-head"><h2>Hearth chest</h2><button id="close-vault">Close</button></div>
+        <p id="vault-status"></p>
+        <p>All relics survive death. Swaps store your previous piece. Chest transfers save and respawn enemies.</p>
+        <p>Gold · helms &nbsp; Blue · armor &nbsp; Violet · weapons<br>DMG · quick / charged. Healing starts 5s after a hit.</p>
+        <div id="shelves"></div>
+      </div>
     </section>
 
     <div id="pause-menu" class="hidden" role="dialog" aria-modal="true" aria-label="Game paused">
@@ -138,7 +146,7 @@
         <div class="start-tools">
           <button class="fullscreen-toggle" hidden>Full screen</button>
           <button id="menu-audio" type="button" aria-pressed="false">Mute audio</button>
-          <button id="load-save" type="button">Import Slays</button>
+          <button id="load-save" type="button">Import save</button>
           <input type="file" id="save-file" accept=".json,application/json" hidden />
         </div>
         <div class="save-line">
@@ -163,6 +171,6 @@
     </div>
 
     <div id="renderer-badge"></div>
-
+
   </body>
 </html>

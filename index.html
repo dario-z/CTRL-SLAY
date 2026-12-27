@@ -12,10 +12,10 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DPINiw1Z.js"></script>
+    <script type="module" crossorigin src="./assets/index-CFqO9bC2.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-BgQJgN0s.js">
     <link rel="modulepreload" crossorigin href="./assets/rapier-iRel_T-y.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CQFpneW4.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CYYgPbBY.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -53,13 +53,12 @@
       <p>Save to heal and respawn enemies. Gear saves on pickup. Death costs all Slays.</p>
       <div><button id="bank"><kbd>E</kbd> Save</button>
       <button id="download">Save &amp; export</button>
-      <button id="open-vault" aria-expanded="false">Chest · 0/30</button></div>
+      <button id="open-vault" aria-expanded="false">Chest · 0/60</button></div>
       <div id="vault" hidden>
         <div class="vault-head"><h2>Hearth chest</h2><button id="close-vault">Close</button></div>
-        <button id="hire-astra">Recruit Astra · 5,000 Slays</button><p id="vault-status"></p>
-        <p>All relics survive death. Swaps store your previous piece. Chest transfers save and respawn enemies.</p>
-        <p>Gold · helms &nbsp; Blue · armor &nbsp; Violet · weapons<br>DMG · quick / charged. Healing starts 5s after a hit.</p>
-        <div id="shelves"></div>
+        <div class="vault-summary"><span id="vault-status"></span><button id="hire-astra">Recruit Astra · 5,000 Slays</button></div>
+        <div id="chest-preview"></div>
+        <div class="warning">Equipping or depositing saves the game and respawns enemies.</div>
       </div>
     </section>
 

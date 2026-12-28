@@ -12,10 +12,10 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BEq3ynZO.js"></script>
+    <script type="module" crossorigin src="./assets/index-ahy380WA.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-BgQJgN0s.js">
     <link rel="modulepreload" crossorigin href="./assets/rapier-iRel_T-y.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-B66vIrSI.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-2z8JxI0i.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -46,6 +46,10 @@
       <div id="pause-hint"><kbd>Enter</kbd> Menu</div>
     </div>
 
+    <button type="button" id="potion" hidden title="Drink potion (R) · Restore 50% of maximum health">
+      <svg viewBox="0 0 24 30" aria-hidden="true"><path fill="#d4aa68" d="M8 1h8v5H8z"/><path stroke="#ffe8be" stroke-width="1.6" fill="#411927" d="M7 6h10v2h-2v4a9 9 0 1 1-6 0V8H7z"/><path fill="#ff525d" d="M5 18q3-2 7 0t7 0a7.3 7.3 0 1 1-14 0"/><path stroke="#fff1cd" stroke-width="2" d="M7 21l2 3"/></svg>
+      <span>Potion</span><b id="potion-stock"></b><kbd>R</kbd>
+    </button>
     <button id="touch-pause" type="button" aria-label="Pause"></button>
     <button id="loot" hidden></button>
     <section id="hearth" hidden aria-label="Hearth">
@@ -70,7 +74,7 @@
           <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li>
           <li><kbd>Shift</kbd> run</li>
           <li><kbd>Space</kbd> dodge</li>
-          <li><kbd>Left tap</kbd> quick attack</li>
+          <li><kbd>Left tap</kbd> quick attack</li><li><kbd>R</kbd> drink potion (+50% HP)</li>
           <li><kbd>Hold left</kbd> release charged move</li>
           <li><kbd>Hold right</kbd> guard</li>
           <li><kbd>Q</kbd> lock / unlock</li>
@@ -98,7 +102,7 @@
           <div><dt>Drag</dt><dd>Look around</dd></div>
           <div><dt>Tap enemy</dt><dd>Lock / unlock</dd></div>
           <div><dt>Attack</dt><dd>Tap for quick hit</dd></div>
-          <div><dt>Hold attack</dt><dd>Release for heavy hit</dd></div>
+          <div><dt>Potion</dt><dd>+50% HP · Save for one dose per elf at camp</dd></div><div><dt>Hold attack</dt><dd>Release for heavy hit</dd></div>
           <div><dt>Guard</dt><dd>Hold to block</dd></div>
           <div><dt>Dodge</dt><dd>Roll with stick</dd></div>
           <div><dt>Take</dt><dd>Loot fallen knight</dd></div>
@@ -152,7 +156,7 @@
           <div><dt>Drag</dt><dd>Look around</dd></div>
           <div><dt>Tap enemy</dt><dd>Lock / unlock</dd></div>
           <div><dt>Attack</dt><dd>Tap for quick hit</dd></div>
-          <div><dt>Hold attack</dt><dd>Release for heavy hit</dd></div>
+          <div><dt>Potion</dt><dd>+50% HP · Save for one dose per elf at camp</dd></div><div><dt>Hold attack</dt><dd>Release for heavy hit</dd></div>
           <div><dt>Guard</dt><dd>Hold to block</dd></div>
           <div><dt>Dodge</dt><dd>Roll with stick</dd></div>
           <div><dt>Take</dt><dd>Loot fallen knight</dd></div>
@@ -173,7 +177,7 @@
           <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li>
           <li><kbd>Shift</kbd> run</li>
           <li><kbd>Space</kbd> dodge</li>
-          <li><kbd>Left tap</kbd> quick attack</li>
+          <li><kbd>Left tap</kbd> quick attack</li><li><kbd>R</kbd> drink potion (+50% HP)</li>
           <li><kbd>Hold left</kbd> release charged move</li>
           <li><kbd>Hold right</kbd> guard</li>
           <li><kbd>Q</kbd> lock / unlock</li>

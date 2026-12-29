@@ -1,0 +1,42 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CTRL SLAY · Oltre i sentieri</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100e14;color:#f8eedc;font-family:Georgia,serif}main{max-width:1460px;margin:auto;padding:0 4vw}header,nav,article,aside{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:22px 0}small,a,output,span{font:500 11px system-ui;letter-spacing:2px;text-transform:uppercase;color:#d9b786}a{text-decoration:none}a:hover{color:white}figure{position:relative;margin:0;background:black;overflow:hidden;border:1px solid #e8ca9236}#photo{display:block;width:100%;height:min(57vh,50vw);object-fit:cover}figcaption{position:absolute;bottom:0;left:0;right:0;padding:52px 4% 3%;background:linear-gradient(transparent,#07050abf);pointer-events:none}h1{font-size:clamp(28px,4vw,62px);font-weight:normal;line-height:1.04;margin:10px 0 0;text-shadow:0 2px 6px #000}article{padding:18px 0}p{line-height:1.5;color:#d4cbca;margin:0;max-width:670px}button{background:transparent;color:inherit;border:1px solid #dfca9e59;font:22px Georgia;cursor:pointer;width:44px;height:44px}button:hover,button:focus-visible,button[aria-current=true]{border-color:#f7ce89;background:#d9b78617}#roll{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;padding-bottom:24px}#roll button{width:100%;padding:2px;height:auto;aspect-ratio:1.56;opacity:.62}#roll button:hover,#roll button[aria-current=true]{opacity:1}button img{width:100%;height:100%;display:block;object-fit:cover}footer{border-top:1px solid #ffffff20;padding:14px 0 25px;color:#b1a3b2;font:12px system-ui}#photo{cursor:zoom-in}figure:fullscreen #photo{height:100vh;object-fit:contain;cursor:zoom-out}figure:fullscreen figcaption{display:none}
+@media(max-width:820px){#roll{grid-template-columns:repeat(6,1fr)}article{flex-wrap:wrap}p{font-size:15px}header{padding:14px 0}small,a,output,span{font-size:10px;letter-spacing:1px}#photo{height:57vw}h1{font-size:26px}nav{gap:9px}}
+</style>
+<main><header><small>CTRL SLAY　 /　 Oltre i sentieri</small><nav><a href="Atlante.html?rev=122">Atlante</a><a href="Arenas.html?rev=122">Arene</a><a href="./?rev=122">Gioca ↗</a></nav></header>
+<figure><img id="photo"><figcaption><span></span><h1></h1></figcaption></figure>
+<article><p></p><aside><output></output><button aria-label="Precedente">←</button><button aria-label="Successiva">→</button></aside></article><div id="roll"></div>
+<footer>Valle delle Ceneri　 ·　 12 vedute dal motore di gioco　 ·　 Usa le frecce o scorri la foto. Tocca per ingrandire.</footer></main>
+<script>
+const frames=[
+[0,'La veglia dei sospesi','Via di Vaelgor','Le gabbie di bronzo pendono dai rami. Più avanti, la luce del fuoco filtra attraverso le sbarre.'],
+[10,'Il pulpito del re','Belvedere settentrionale','La strada piega verso la cattedrale. Chi sale sul crinale vede il disegno della navata prima di entrare nella cenere.'],
+[1,'Il bosco delle lacrime','Mater Dolorosa','Sotto la volta degli alberi, le radici trattengono gocce di luce verde. Un varco si apre fra i tronchi.'],
+[7,'La gola cieca','Passaggio nascosto　·　I','Segui i piccoli fuochi rasoterra. Dove la luce si interrompe, le radici si chiudono sopra la testa.'],
+[2,'La bestia sepolta','Ghorath','Le costole affiorano dalla terra bruciata. Fra una vertebra e l’altra il vento solleva scintille.'],
+[4,'Le fauci del gelo','The Nameless Duelist','Il sentiero passa sotto le lame di ghiaccio. Sui bordi restano schegge rivolte verso il cielo.'],
+[8,'La vena azzurra','Passaggio nascosto　·　II','Una fenditura fredda attraversa la cresta. Dal soffitto spuntano denti di ghiaccio.'],
+[6,'Il velo lacerato','The Crimson Widow','Strisce di stoffa scarlatta sono rimaste impigliate sopra il cammino. Fra i rovi si vedono le prime luci della corte.'],
+[9,'La cripta d’ambra','Passaggio nascosto　·　III','Sotto la collina il sentiero scompare. Le concrezioni color miele indicano il ritorno alla luce.'],
+[3,'La muta dei dannati','Seraphiel','Penne d’avorio alte come alberi emergono dal pendio. Oltre le punte si intravedono gli anelli del santuario.'],
+[11,'L’ultima scogliera','Belvedere meridionale','Dalla roccia sopra la baia si distinguono il santuario e le guglie sommerse. La strada si divide sotto il promontorio.'],
+[5,'Il relitto della marea','Nhal’Zareth','Lo scheletro si è piegato verso la riva. Nelle cavità più profonde pulsa ancora una luce marina.']]
+const $=q=>document.querySelector(q),url=i=>'valley122/'+frames[i][0]+'.jpg',pic=$('#photo')
+let index=0
+function show(i){
+ index=(i+frames.length)%frames.length
+ const [,title,place,note]=frames[index]
+ pic.src=url(index);pic.alt=title
+ $('h1').textContent=title;$('span').textContent=place;$('p').textContent=note
+ $('output').textContent=String(index+1).padStart(2,'0')+' / 12'
+ document.querySelectorAll('#roll button').forEach((b,j)=>b.setAttribute('aria-current',j===index))
+}
+frames.forEach((f,i)=>{const b=document.createElement('button');b.title=f[1];b.innerHTML='<img alt="'+f[1]+'" src="'+url(i)+'">';b.onclick=()=>show(i);$('#roll').append(b)})
+$('aside button').onclick=()=>show(index-1);$('aside button:last-child').onclick=()=>show(index+1)
+onkeydown=e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}
+let start=0
+pic.ontouchstart=e=>start=e.touches[0].clientX
+pic.ontouchend=e=>{const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>40)show(index-Math.sign(d))}
+pic.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('figure').requestFullscreen?.()
+show(0)
+</script></html>

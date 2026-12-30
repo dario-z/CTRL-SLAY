@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le elfe · CTRL + SLAY</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ebd8b8;font:16px Georgia,serif;background:#0e1016;overflow:hidden}
+main{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(ellipse at 50% 40%,#504249,#1c1c26 55%,#090a0d 88%)}
+header,footer{text-align:center;padding:12px 4px;z-index:1}header{padding-top:max(12px,env(safe-area-inset-top))}footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+nav{display:flex;justify-content:center;gap:clamp(0px,1vw,18px)}
+button,a{color:#c5b39f;font:inherit;text-decoration:none;background:none;border:0;border-bottom:1px solid transparent;cursor:pointer;padding:10px clamp(6px,1.9vw,24px)}
+button:hover,button[aria-pressed=true]{color:#fff1cf;border-color:#caa571;background:linear-gradient(transparent,#cb9b541f)}
+a{display:inline-block;font-size:12px;letter-spacing:4px}small{color:#b9aaa1;font-size:13px;font-style:italic;display:block;margin:6px}
+#stage{min-height:0;position:relative}canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+@media(max-height:500px){header,footer{padding:0}a,small{display:none}button{padding:6px 12px}}
+@media(max-width:420px){button{font-size:14px}}
+</style>  <script type="module" crossorigin src="./assets/Elfe-D2aBiU9h.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-CDPGZomo.js">
+  <link rel="modulepreload" crossorigin href="./assets/astra-BkituNNX.js">
+</head>
+<body><main><header><a href="./index.html?v=134">CTRL + SLAY</a><nav id="cast" aria-label="Personaggio"></nav></header>
+<div id="stage"><canvas aria-label="Modello tridimensionale"></canvas></div>
+<footer><nav id="actions" aria-label="Animazione"></nav><small id="hint">Caricamento…</small></footer></main></body></html>

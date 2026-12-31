@@ -12,11 +12,11 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-CSOR3-GX.js"></script>
+    <script type="module" crossorigin src="./assets/index-BOIrkHiy.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DZxeoPhF.js">
     <link rel="modulepreload" crossorigin href="./assets/astra-AMahc1t6.js">
     <link rel="modulepreload" crossorigin href="./assets/rapier-iRel_T-y.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-nVyTFmFz.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-N8ReFu43.css">
   </head>
   <body>
     <canvas id="game"></canvas>
@@ -69,8 +69,15 @@
     </section>
 
     <div id="pause-menu" class="hidden" role="dialog" aria-modal="true" aria-label="Game paused">
-      <div class="pause-inner">
-        <h2 class="pause-title">Pause</h2><button type="button" id="open-map">World map · Fast travel</button>
+      <div class="pause-inner" data-page="game">
+        <h2 class="pause-title">Pause</h2>
+        <div class="pause-pages" role="group" aria-label="Pause sections">
+          <button type="button" data-page-button="game" aria-pressed="true">Game</button>
+          <button type="button" data-page-button="settings" aria-pressed="false">Settings</button>
+          <button type="button" data-page-button="controls" aria-pressed="false">Controls</button>
+        </div>
+        <div class="pause-content">
+        <button type="button" id="open-map">World map · Fast travel</button>
         <button type="button" class="boss-record">Boss record</button>
         <button id="show-character" type="button">Character stats</button>
         <ul class="controls">
@@ -127,6 +134,7 @@
           <output for="follow-speed" id="follow-value" style="min-width:5ch;font-variant-numeric:tabular-nums">1.00&times;</output>
         </div>
         <button id="pause-audio" type="button">Mute audio</button>
+        </div>
         <button id="pause-resume" type="button">Resume</button>
         <p class="pause-foot"><kbd>Enter</kbd> or <kbd>Esc</kbd> to resume</p>
       </div>

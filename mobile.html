@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070c" />
+    <title>CTRL+SLAY</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070c'/%3E%3Cpath d='M16 4c3 5-1 7 0 10 1 2 4 1 4-2 3 3 4 7 4 9a8 8 0 1 1-16 0c0-5 5-9 8-17z' fill='%23ff8a2a'/%3E%3Cpath d='M16 15c2 3 0 4 1 6 1 1 2 0 2-1 1 2 2 3 2 5a5 5 0 0 1-10 0c0-3 3-5 5-10z' fill='%23ffd17a'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-DAP8dTiR.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-DY_vRN8e.js">
+    <link rel="modulepreload" crossorigin href="./assets/rapier-iRel_T-y.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-N8ReFu43.css">
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <!-- Camada de HUD. Tudo em HTML por cima do canvas, nada de UI dentro do WebGL. -->
+    <div id="hud" aria-hidden="true">
+      <div id="fps-indicator">-- FPS</div>
+      <div id="hud-player">
+        <div class="bar bar-health"><i></i><b></b></div>
+        <div class="bar bar-stamina"><i></i><b></b></div>
+        <div id="charge"></div>
+        <div id="tally"><strong id="slays">0 Slays</strong><span id="saved-count"></span><span id="rescues"></span></div>
+        <div id="home" hidden>
+          <div class="dial"><i id="fire-needle"></i></div>
+          <span><span id="fire-name">Savepoint</span><b id="fire-distance"></b></span>
+          <div class="dial polar"><i id="north-needle"></i></div>
+          <span>North</span><div id="elara-dial" class="dial" hidden><i id="elara-needle"></i></div><b id="elara-distance" hidden></b>
+        </div>
+      </div>
+
+      <div id="hud-boss" class="hidden">
+        <div class="boss-name"></div>
+        <div class="bar bar-boss"><i></i><b></b></div>
+        <div id="blood-debt" hidden></div>
+      </div>
+
+      <div id="lockon" class="hidden"></div>
+      <div id="hint"></div>
+      <div id="pause-hint"><kbd>Enter</kbd> Menu</div>
+    </div>
+
+    <button type="button" id="potion" hidden title="Drink potion (R) · Restore 50% of maximum health">
+      <svg viewBox="0 0 24 30" aria-hidden="true"><path fill="#d4aa68" d="M8 1h8v5H8z"/><path stroke="#ffe8be" stroke-width="1.6" fill="#411927" d="M7 6h10v2h-2v4a9 9 0 1 1-6 0V8H7z"/><path fill="#ff525d" d="M5 18q3-2 7 0t7 0a7.3 7.3 0 1 1-14 0"/><path stroke="#fff1cd" stroke-width="2" d="M7 21l2 3"/></svg>
+      <span>Potion</span><b id="potion-stock"></b><kbd>R</kbd>
+    </button>
+    <button id="touch-pause" type="button" aria-label="Pause"></button>
+    <button id="loot" hidden></button>
+    <section id="hearth" hidden aria-label="Hearth">
+
+      <p>Save to heal and respawn enemies. Gear saves on pickup. Death costs all Slays.</p>
+      <div><button id="bank"><kbd>E</kbd> Save</button>
+      <button id="download">Save &amp; export</button>
+      <button id="open-vault" aria-expanded="false">Chest · 0/60</button></div>
+      <div id="vault" hidden>
+        <div class="vault-head"><h2>Hearth chest</h2><button id="close-vault">Close</button></div>
+        <div class="vault-summary"><span id="vault-status"></span><button id="hire-astra">Recruit Astra</button></div>
+        <div id="chest-preview"></div>
+        <div class="warning">Equipping or depositing saves the game and respawns enemies.</div>
+      </div>
+    </section>
+
+    <div id="pause-menu" class="hidden" role="dialog" aria-modal="true" aria-label="Game paused">
+      <div class="pause-inner" data-page="game">
+        <h2 class="pause-title">Pause</h2>
+        <div class="pause-pages" role="group" aria-label="Pause sections">
+          <button type="button" data-page-button="game" aria-pressed="true">Game</button>
+          <button type="button" data-page-button="settings" aria-pressed="false">Settings</button>
+          <button type="button" data-page-button="controls" aria-pressed="false">Controls</button>
+        </div>
+        <div class="pause-content">
+        <button type="button" id="open-map">World map · Fast travel</button>
+        <button type="button" class="boss-record">Boss record</button>
+        <button id="show-character" type="button">Character stats</button>
+        <ul class="controls">
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li>
+          <li><kbd>Shift</kbd> run</li>
+          <li><kbd>Space</kbd> dodge</li>
+          <li><kbd>Left tap</kbd> quick attack</li><li><kbd>R</kbd> drink potion (+50% HP)</li>
+          <li><kbd>Hold left</kbd> release charged move</li>
+          <li><kbd>Hold right</kbd> guard</li>
+          <li><kbd>Q</kbd> lock / unlock</li>
+          <li><kbd>H</kbd> show active blade hitboxes</li>
+          <li><kbd>E</kbd> take weapon / save</li>
+          <li><kbd>T</kbd> sheathe / draw weapon</li>
+          <li><kbd>Middle mouse + drag</kbd> free camera</li>
+        </ul>
+        <div class="pause-quality" role="group" aria-label="Graphics quality">
+          <span class="pause-quality-label">Quality</span>
+
+          <button type="button" id="quality-adaptive">Auto</button>
+          <button type="button" data-quality="medio">Medium</button>
+          <button type="button" data-quality="baixo">Low</button>
+          <button type="button" data-quality="superlow">Super Low</button>
+          <span id="pause-quality-auto" class="pause-quality-auto" hidden>Automatic</span>
+        </div>
+        <div class="pause-quality" role="group" aria-label="Camera turns">
+          <span class="pause-quality-label">Camera turns</span>
+          <button type="button" data-turn="smooth" title="Reduce distant detail and shadow updates while turning. Restore full detail when still.">Smooth</button>
+          <button type="button" data-turn="full">Full detail</button>
+        </div>
+        <div class="pause-quality" role="group" aria-label="Frame rate limit">
+          <span class="pause-quality-label">Frame limit</span>
+          <button type="button" data-fps="30">30 FPS</button>
+          <button type="button" data-fps="60">60 FPS</button>
+        </div>
+        <dl class="touch-help" aria-label="Touch controls">
+          <div><dt>Stick</dt><dd>Move · edge to run</dd></div>
+          <div><dt>Drag</dt><dd>Look around</dd></div>
+          <div><dt>Tap enemy</dt><dd>Lock / unlock</dd></div>
+          <div><dt>Attack</dt><dd>Tap for quick hit</dd></div>
+          <div><dt>Potion</dt><dd>+50% HP · Save for one dose per elf at camp</dd></div><div><dt>Hold attack</dt><dd>Release for heavy hit</dd></div>
+          <div><dt>Guard</dt><dd>Hold to block</dd></div>
+          <div><dt>Dodge</dt><dd>Roll with stick</dd></div>
+          <div><dt>Take</dt><dd>Loot fallen knight</dd></div>
+        </dl>
+        <button class="fullscreen-toggle" hidden>Full screen</button><button type="button" id="touch-sheath">Draw / sheathe sword</button>
+        <div class="pause-quality" role="group" aria-label="Auto-follow camera">
+          <span class="pause-quality-label">Auto-follow camera</span>
+          <button type="button" data-follow="on" aria-pressed="true">On</button>
+          <button type="button" data-follow="off" aria-pressed="false">Off</button>
+        </div>
+        <div class="pause-quality">
+          <label class="pause-quality-label" for="follow-speed">Follow speed</label>
+          <input id="follow-speed" type="range" min="0.1" max="1" step="0.05" value="1" style="accent-color:#ffe1a1;touch-action:none;height:36px;width:min(36vw,180px)">
+          <output for="follow-speed" id="follow-value" style="min-width:5ch;font-variant-numeric:tabular-nums">1.00&times;</output>
+        </div>
+        <button id="pause-audio" type="button">Mute audio</button>
+        </div>
+        <button id="pause-resume" type="button">Resume</button>
+        <p class="pause-foot"><kbd>Enter</kbd> or <kbd>Esc</kbd> to resume</p>
+      </div>
+    </div>
+
+    <div id="overlay-death" class="fullscreen-message hidden">
+      <span>YOU DIED</span>
+    </div>
+
+    <div id="overlay-victory" class="fullscreen-message victory hidden">
+      <span>GREAT ENEMY FELLED</span>
+    </div>
+
+    <div id="overlay-area" class="area-title hidden">
+      <span>Valley of Ashes</span>
+    </div>
+
+    <div id="loading">
+      <div class="loading-inner">
+        <img class="logo brand-logo" src="./assets/ctrl-slay-logo.png" alt="CTRL+SLAY" />
+        <div class="loading-bar"><i></i></div>
+        <p id="loading-status">Preparing the valley</p>
+      </div>
+    </div>
+
+    <div id="threshold" class="hidden">
+      <p class="threshold-call">Tap or click to begin</p>
+    </div>
+
+    <div id="start-gate" class="hidden">
+      <div class="start-inner">
+        <img class="logo brand-logo" src="./assets/ctrl-slay-logo.png" alt="CTRL+SLAY" />
+        <dl class="touch-help" aria-label="Touch controls">
+          <div><dt>Stick</dt><dd>Move · edge to run</dd></div>
+          <div><dt>Drag</dt><dd>Look around</dd></div>
+          <div><dt>Tap enemy</dt><dd>Lock / unlock</dd></div>
+          <div><dt>Attack</dt><dd>Tap for quick hit</dd></div>
+          <div><dt>Potion</dt><dd>+50% HP · Save for one dose per elf at camp</dd></div><div><dt>Hold attack</dt><dd>Release for heavy hit</dd></div>
+          <div><dt>Guard</dt><dd>Hold to block</dd></div>
+          <div><dt>Dodge</dt><dd>Roll with stick</dd></div>
+          <div><dt>Take</dt><dd>Loot fallen knight</dd></div>
+        </dl>
+        <button id="start-button" type="button">Enter</button>
+        <div class="start-tools">
+          <button class="fullscreen-toggle" hidden>Full screen</button>
+          <button id="menu-audio" type="button" aria-pressed="false">Mute audio</button>
+          <button type="button" class="boss-record">Boss record</button>
+          <button id="load-save" type="button">Import save</button>
+          <input type="file" id="save-file" accept=".json,application/json" hidden />
+        </div>
+        <div class="save-line">
+          <span id="save-info" role="status"></span>
+          <button id="confirm-save" hidden>Import</button>
+          <button id="cancel-save" hidden>Cancel</button>
+        </div>
+        <ul class="controls">
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li>
+          <li><kbd>Shift</kbd> run</li>
+          <li><kbd>Space</kbd> dodge</li>
+          <li><kbd>Left tap</kbd> quick attack</li><li><kbd>R</kbd> drink potion (+50% HP)</li>
+          <li><kbd>Hold left</kbd> release charged move</li>
+          <li><kbd>Hold right</kbd> guard</li>
+          <li><kbd>Q</kbd> lock / unlock</li>
+          <li><kbd>H</kbd> show active blade hitboxes</li>
+          <li><kbd>E</kbd> take weapon / save</li>
+          <li><kbd>T</kbd> sheathe / draw weapon</li>
+          <li><kbd>Middle mouse + drag</kbd> free camera</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="renderer-badge"></div>
+
+  </body>
+</html>
